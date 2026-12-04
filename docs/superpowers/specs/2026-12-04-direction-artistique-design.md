@@ -57,10 +57,10 @@ Calme, lumineuse et chaleureuse, comme un cabinet en bois clair avec une plante.
 | Fond | crème `#FAF6F0` | fond principal |
 | Fond alterné | sable `#F1E9DD` | sections alternées, cartes des cabinets |
 | Texte | encre vert-brun `#2B3A2E` | texte, titres |
-| Accent | terracotta `#A8552F` | boutons (texte blanc), liens, focus |
+| Accent | terracotta `#9A4A27` | boutons (texte blanc), liens, focus |
 | Secondaire | sauge `#7D8F72` | détails décoratifs uniquement, jamais pour du texte sur crème |
 
-Un seul accent. Le terracotta clair (`#C4704B`) est réservé aux formes décoratives, car il ne passe pas AA pour du texte.
+Un seul accent. Contrastes mesurés : `#9A4A27` fait 5,8:1 sur crème, 5,2:1 sur sable, 6,2:1 sous du texte blanc. (`#A8552F`, proposé au départ, tombait à 4,35:1 sur sable : échec AA pour les liens des cartes.) Le terracotta clair (`#C4704B`) est réservé aux formes décoratives, car il ne passe pas AA pour du texte.
 
 ### Typographie
 
@@ -79,6 +79,7 @@ Un seul accent. Le terracotta clair (`#C4704B`) est réservé aux formes décora
 - Coins arrondis modérés (12 px sur les cartes, boutons en pilule).
 - Pas d'ombres portées lourdes : au plus une ombre très douce sur les cartes.
 - Animations : rien, ou un léger fondu à l'apparition, et rien du tout si `prefers-reduced-motion`.
+- Navigation mobile : pas de menu burger ni de JS. Sous 48 rem, les liens du header passent à la ligne sous le nom, en une rangée qui défile horizontalement si besoin ; le bouton « Me contacter » reste visible.
 - Ton des textes : vouvoiement, phrases courtes, chaleureux sans jargon. Ses textes actuels sont gardés, seules les fautes sont corrigées. Toute réécriture est à valider par elle.
 
 ## Structure de la page
@@ -97,7 +98,7 @@ Un seul accent. Le terracotta clair (`#C4704B`) est réservé aux formes décora
 [Footer]        nom, ADELI, AFDN · Mentions légales · Confidentialité · © année
 ```
 
-Fichiers : `index.html`, `merci.html`, `mentions-legales.html`, `confidentialite.html`, `404.html`, `styles.css`, `fonts/`, `img/`, `netlify.toml` (en-têtes de sécurité, dont une CSP stricte), `_redirects` (`/Qui-suis-je/* → /#parcours`, `/Consultations/* → /#consultations`, `/Contacts/* → /#contact`, en 301).
+Fichiers : `index.html`, `merci.html`, `mentions-legales.html`, `confidentialite.html`, `404.html`, `styles.css`, `fonts/`, `img/`, `netlify.toml` (en-têtes de sécurité, dont une CSP stricte), `_redirects` en 301. URL relevées sur le site actuel le 2026-12-04 : `/`, `/Qui-suis-je/`, `/Consultations/`, `/Contacts/`. Chaque ancienne page a une règle avec et sans `/` final, plus `/*` pour les sous-chemins : `/Qui-suis-je → /#parcours`, `/Consultations → /#consultations`, `/Contacts → /#contact`.
 
 SEO local : `<title>` et meta description avec « diététicienne Annecy St Julien-en-Genevois », données structurées JSON-LD `Dietitian` avec les deux adresses, Open Graph.
 
