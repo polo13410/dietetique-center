@@ -3,7 +3,7 @@ import { createServer } from 'node:http';
 import { readFile } from 'node:fs/promises';
 import { extname, resolve, sep } from 'node:path';
 
-const root = process.cwd();
+const root = resolve("site");
 const types = { '.html': 'text/html; charset=utf-8', '.css': 'text/css', '.woff2': 'font/woff2', '.svg': 'image/svg+xml' };
 const csp = (await readFile('netlify.toml', 'utf8')).match(/Content-Security-Policy = "([^"]+)"/)[1]; // même CSP qu'en production
 
@@ -17,6 +17,6 @@ createServer(async (req, res) => {
     const body = await readFile(file);
     res.writeHead(200, { ...headers, 'Content-Type': types[extname(file)] || 'application/octet-stream' }).end(body);
   } catch {
-    res.writeHead(404, { ...headers, 'Content-Type': types['.html'] }).end(await readFile('404.html'));
+    res.writeHead(404, { ...headers, 'Content-Type': types['.html'] }).end(await readFile(resolve(root, '404.html')));
   }
 }).listen(process.env.PORT || 4321);

@@ -1,8 +1,11 @@
 // Contrôle statique du site : node tests/check.mjs (aucune dépendance).
 import { readFileSync, readdirSync, existsSync } from 'node:fs';
+import { fileURLToPath } from "node:url";
 
 const errors = [];
 const fail = (msg) => errors.push(msg);
+process.chdir(fileURLToPath(new URL("../site/", import.meta.url)));
+const toml = readFileSync("../netlify.toml", "utf8");
 const read = (f) => (existsSync(f) ? readFileSync(f, 'utf8') : (fail(`${f} manquant`), ''));
 
 const pages = ['index.html', 'merci.html', '404.html', 'mentions-legales.html', 'confidentialite.html'];
@@ -34,7 +37,6 @@ const note = describedby && form.match(new RegExp(`id="${describedby}"[^>]*>([^<
 if (!note?.includes('informations médicales')) fail('formulaire : mention données de santé non reliée au message');
 
 // En-têtes et redirections
-const toml = read('netlify.toml');
 for (const s of ["default-src 'none'", "frame-ancestors 'none'", "form-action 'self'"]) if (!toml.includes(s)) fail(`netlify.toml : ${s} absent`);
 const redirects = read('_redirects').split('\n').map((l) => l.trim().split(/\s+/));
 const has = (from, to) => redirects.some(([a, b, c]) => a === from && b === to && c === '301');
