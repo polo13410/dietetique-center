@@ -35,7 +35,7 @@ body {
 }
 @media (min-width: 48rem) { body { font-size: 1.125rem; } }
 
-h1, h2, h3 { font-family: var(--serif); font-weight: 560; line-height: 1.15; margin: 0; }
+h1, h2, h3 { font-family: var(--serif); font-weight: 500; line-height: 1.15; margin: 0; }
 h2 { font-size: clamp(1.75rem, 3.5vw, 2.5rem); }
 h3 { font-size: 1.25rem; font-weight: 600; margin-top: 2.5rem; }
 p, ul, dl { margin: 0; }
@@ -117,6 +117,7 @@ a:hover { text-decoration-thickness: 2px; }
 }
 .body { max-width: 62ch; }
 .body > h3:first-child { margin-top: 0; }
+.body > h3 + * { margin-top: 0.75rem; }
 
 /* Bande matière pleine largeur entre l'accueil et l'approche.
    Parallaxe en CSS seul (pas de JS, CSP) : l'image glisse plus lentement que la page
@@ -145,6 +146,7 @@ a:hover { text-decoration-thickness: 2px; }
 .list li::marker { color: var(--sage); }
 .motifs { display: grid; gap: 1.25rem; margin-top: 1rem; }
 .motifs dt { font-weight: 600; }
+.motifs dd { margin: 0.25rem 0 0; }
 .affiliations { margin-top: 2.5rem; padding-top: 1.5rem; border-top: 1px solid color-mix(in srgb, var(--ink) 20%, transparent); }
 
 /* Cabinets */
