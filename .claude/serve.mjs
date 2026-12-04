@@ -8,11 +8,11 @@ const types = { '.html': 'text/html; charset=utf-8', '.css': 'text/css', '.woff2
 const csp = (await readFile('netlify.toml', 'utf8')).match(/Content-Security-Policy = "([^"]+)"/)[1]; // même CSP qu'en production
 
 createServer(async (req, res) => {
-  let path = decodeURIComponent(new URL(req.url, 'http://x').pathname);
-  if (path.endsWith('/')) path += 'index.html';
-  const file = resolve(root, '.' + path);
   const headers = { 'Content-Security-Policy': csp };
   try {
+    let path = decodeURIComponent(new URL(req.url, 'http://x').pathname);
+    if (path.endsWith('/')) path += 'index.html';
+    const file = resolve(root, '.' + path);
     if (!file.startsWith(root + sep)) throw new Error('hors racine');
     const body = await readFile(file);
     res.writeHead(200, { ...headers, 'Content-Type': types[extname(file)] || 'application/octet-stream' }).end(body);

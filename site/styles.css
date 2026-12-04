@@ -132,9 +132,9 @@ a:hover { text-decoration-thickness: 2px; }
 /* Cabinets */
 .cabinets { display: grid; gap: 1.25rem; }
 @media (min-width: 40rem) { .cabinets { grid-template-columns: 1fr 1fr; } }
-.cabinet { background: var(--bg); border-radius: 12px; padding: 1.75rem; }
+.cabinet { background: var(--sand); border-radius: 12px; padding: 1.75rem; }
 .cabinet h3 { margin: 0 0 0.75rem; font-size: 1.5rem; }
-.cabinet address { font-style: normal; }
+.cabinet address { font-style: normal; display: flex; gap: 0.5rem; align-items: center; }
 
 /* Contact */
 .direct { list-style: none; padding: 0; margin-top: 1.75rem; display: grid; gap: 0.75rem; }
