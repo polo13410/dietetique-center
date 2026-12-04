@@ -141,7 +141,9 @@ a:hover { text-decoration-thickness: 2px; }
 /* Cabinets */
 .cabinets { display: grid; gap: 1.25rem; }
 @media (min-width: 40rem) { .cabinets { grid-template-columns: 1fr 1fr; } }
-.cabinet { background: var(--sand); border-radius: 12px; padding: 1.75rem; }
+/* Galets, comme le portrait : deux formes irrégulières différentes, assez douces pour ne pas rogner le texte */
+.cabinet { background: var(--sand); border-radius: 38% 30% 34% 26% / 30% 36% 28% 34%; padding: 2.5rem 2.75rem; }
+.cabinet + .cabinet { border-radius: 28% 36% 30% 38% / 34% 28% 36% 30%; }
 .cabinet h3 { margin: 0 0 0.75rem; font-size: 1.5rem; }
 .cabinet address { font-style: normal; display: flex; gap: 0.5rem; align-items: flex-start; }
 .cabinet address .icon { margin-top: 0.2em; }
