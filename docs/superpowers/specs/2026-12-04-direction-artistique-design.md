@@ -4,7 +4,7 @@
 
 Refaire le site de Valérie Pera, diététicienne nutritionniste (St Julien-en-Genevois et Annecy), aujourd'hui sur LWS Builder. Le nouveau site doit être plus moderne, simple et chaleureux, et garder tout le contenu actuel.
 
-Positionnement retenu (proposition, pas validé par elle) : **une professionnelle de santé qui écoute**. Son approche est « bio-psycho-nutritionnelle » : comportement alimentaire, TCA, hypnose, ACT, EFT. Le site doit rassurer quelqu'un qui hésite à consulter, souvent pour un sujet intime (poids, TCA), sans faire « régime » ni « spa ».
+Positionnement retenu : **une professionnelle de santé qui écoute**. Son approche est « bio-psycho-nutritionnelle » : comportement alimentaire, TCA, hypnose, ACT, EFT. Le site doit rassurer quelqu'un qui hésite à consulter, souvent pour un sujet intime (poids, TCA), sans faire « régime » ni « spa ».
 
 But d'une visite : comprendre son approche, voir le cabinet le plus proche, la contacter.
 
@@ -80,7 +80,7 @@ Un seul accent. Contrastes mesurés : `#9A4A27` fait 5,8:1 sur crème, 5,2:1 sur
 - Pas d'ombres portées lourdes : au plus une ombre très douce sur les cartes.
 - Animations : rien, ou un léger fondu à l'apparition, et rien du tout si `prefers-reduced-motion`.
 - Navigation mobile : pas de menu burger ni de JS. Sous 48 rem, les liens du header passent à la ligne sous le nom, en une rangée qui défile horizontalement si besoin ; le bouton « Me contacter » reste visible.
-- Ton des textes : vouvoiement, phrases courtes, chaleureux sans jargon. Ses textes actuels sont gardés, seules les fautes sont corrigées. Toute réécriture est à valider par elle.
+- Ton des textes : vouvoiement, phrases courtes, chaleureux sans jargon. Les textes reprennent le sens de ceux de l'ancien site, reformulés simplement, sans ton vendeur. Le porteur du projet valide les textes.
 
 ## Structure de la page
 
@@ -107,7 +107,7 @@ SEO local : `<title>` et meta description avec « diététicienne Annecy St Juli
 - Adresses exactes des deux cabinets et horaires.
 - Photos en haute définition.
 - Compte Doctolib ou équivalent, s'il existe.
-- Validation des textes et des informations des mentions légales (statut, SIRET éventuel).
+- Informations des mentions légales (statut, SIRET éventuel).
 
 ## Laissé au builder
 
