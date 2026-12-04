@@ -23,10 +23,13 @@
     "url": "https://www.dietetiquecenter.fr/",
     "telephone": "+33644041553",
     "email": "peravalerie@gmail.com",
-    "areaServed": ["Saint-Julien-en-Genevois", "Annecy"]
+    "areaServed": ["Saint-Julien-en-Genevois", "Annecy"],
+    "location": [
+      { "@type": "Place", "name": "Cabinet de Saint-Julien-en-Genevois", "address": { "@type": "PostalAddress", "streetAddress": "19 avenue de Genève", "postalCode": "74160", "addressLocality": "Saint-Julien-en-Genevois", "addressCountry": "FR" } },
+      { "@type": "Place", "name": "Cabinet d'Annecy", "address": { "@type": "PostalAddress", "streetAddress": "19 impasse des Alognes", "postalCode": "74600", "addressLocality": "Annecy", "addressCountry": "FR" } }
+    ]
   }
   </script>
-  <!-- TODO adresses : ajouter au JSON-LD une entrée "location" (PostalAddress) par cabinet quand les adresses seront connues. -->
 </head>
 <body>
   <a class="skip" href="#contenu">Aller au contenu</a>
@@ -150,15 +153,16 @@
           <div class="cabinets">
             <article class="cabinet">
               <h3>St Julien-en-Genevois</h3>
-              <!-- TODO adresse + horaires : remplacer les repères jaunes, puis ajouter
-                   <a href="https://www.openstreetmap.org/search?query=ADRESSE">Itinéraire</a> -->
-              <address><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M20 10c0 4.993-5.539 10.193-7.399 11.799a1 1 0 0 1-1.202 0C9.539 20.193 4 14.993 4 10a8 8 0 0 1 16 0"/><circle cx="12" cy="10" r="3"/></svg><mark class="todo">TODO : adresse du cabinet</mark></address>
+              <address><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M20 10c0 4.993-5.539 10.193-7.399 11.799a1 1 0 0 1-1.202 0C9.539 20.193 4 14.993 4 10a8 8 0 0 1 16 0"/><circle cx="12" cy="10" r="3"/></svg><span>19 avenue de Genève<br>74160 Saint-Julien-en-Genevois</span></address>
+              <p><a href="https://www.openstreetmap.org/search?query=19%20avenue%20de%20Gen%C3%A8ve%2C%2074160%20Saint-Julien-en-Genevois">Itinéraire<span class="visually-hidden"> vers le cabinet de St Julien-en-Genevois</span></a></p>
+              <!-- TODO horaires : remplacer le repère jaune. -->
               <p><mark class="todo">TODO : horaires</mark></p>
             </article>
             <article class="cabinet">
               <h3>Annecy</h3>
-              <!-- TODO adresse + horaires : idem. -->
-              <address><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M20 10c0 4.993-5.539 10.193-7.399 11.799a1 1 0 0 1-1.202 0C9.539 20.193 4 14.993 4 10a8 8 0 0 1 16 0"/><circle cx="12" cy="10" r="3"/></svg><mark class="todo">TODO : adresse du cabinet</mark></address>
+              <address><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M20 10c0 4.993-5.539 10.193-7.399 11.799a1 1 0 0 1-1.202 0C9.539 20.193 4 14.993 4 10a8 8 0 0 1 16 0"/><circle cx="12" cy="10" r="3"/></svg><span>19 impasse des Alognes<br>74600 Annecy</span></address>
+              <p><a href="https://www.openstreetmap.org/search?query=19%20impasse%20des%20Alognes%2C%2074600%20Annecy">Itinéraire<span class="visually-hidden"> vers le cabinet d'Annecy</span></a></p>
+              <!-- TODO horaires : remplacer le repère jaune. -->
               <p><mark class="todo">TODO : horaires</mark></p>
             </article>
           </div>
