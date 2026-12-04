@@ -118,13 +118,18 @@ a:hover { text-decoration-thickness: 2px; }
 .body { max-width: 62ch; }
 .body > h3:first-child { margin-top: 0; }
 
-/* Approche : texture matière sous le titre, en bande sur mobile */
-.matiere { display: block; width: 100%; height: 9rem; object-fit: cover; border-radius: 12px; }
-@media (min-width: 56rem) {
-  #approche .wrap { grid-template-rows: auto 1fr; }
-  #approche .matiere { grid-column: 1; grid-row: 2; height: 14rem; }
-  #approche .body { grid-row: 1 / span 2; }
+/* Bande matière pleine largeur entre l'accueil et l'approche.
+   Parallaxe en CSS seul (pas de JS, CSP) : l'image glisse plus lentement que la page
+   là où animation-timeline existe, et reste fixe ailleurs. */
+/* overflow: clip et pas hidden : hidden ferait de la bande le conteneur de défilement de view(), et l'image ne bougerait plus */
+.matiere { height: clamp(10rem, 28vw, 22rem); overflow: clip; background: var(--sage); }
+.matiere img { display: block; width: 100%; height: 140%; object-fit: cover; }
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .matiere img { animation: matiere-glisse linear both; animation-timeline: view(); }
+  }
 }
+@keyframes matiere-glisse { from { transform: translateY(-28%); } to { transform: translateY(0); } }
 
 /* Approche */
 .points { list-style: none; padding: 0; margin-top: 2rem; display: grid; gap: 1.25rem; }
