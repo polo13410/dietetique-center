@@ -8,7 +8,7 @@ process.chdir(fileURLToPath(new URL("../site/", import.meta.url)));
 const toml = readFileSync("../netlify.toml", "utf8");
 const read = (f) => (existsSync(f) ? readFileSync(f, 'utf8') : (fail(`${f} manquant`), ''));
 
-const pages = ['index.html', 'merci.html', '404.html', 'mentions-legales.html', 'confidentialite.html'];
+const pages = ['index.html', 'merci.html', '404.html', 'mentions-legales.html', 'confidentialite.html', 'app-confidentialite.html', 'app-conditions.html'];
 const css = read('styles.css');
 
 for (const f of pages) {
