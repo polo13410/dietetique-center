@@ -1,0 +1,7 @@
+# Anciennes URL du site LWS (relevées le 2026-12-04) vers les ancres de la page unique.
+/Qui-suis-je     /#parcours        301
+/Qui-suis-je/*   /#parcours        301
+/Consultations   /#consultations   301
+/Consultations/* /#consultations   301
+/Contacts        /#contact         301
+/Contacts/*      /#contact         301
