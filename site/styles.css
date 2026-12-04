@@ -35,8 +35,8 @@ body {
 }
 @media (min-width: 48rem) { body { font-size: 1.125rem; } }
 
-h1, h2, h3 { font-family: var(--serif); font-weight: 560; line-height: 1.15; margin: 0; }
-h2 { font-size: clamp(1.75rem, 3.5vw, 2.5rem); }
+h1, h2, h3 { font-family: var(--serif); font-weight: 500; line-height: 1.15; margin: 0; }
+h2 { font-size: clamp(2rem, 4vw, 2.75rem); }
 h3 { font-size: 1.25rem; font-weight: 600; margin-top: 2.5rem; }
 p, ul, dl { margin: 0; }
 p + p, p + ul, ul + p { margin-top: 1rem; }
@@ -95,7 +95,7 @@ a:hover { text-decoration-thickness: 2px; }
 @media (min-width: 56rem) { .hero .wrap { grid-template-columns: 1.4fr 1fr; } }
 .hero h1 { font-size: clamp(2.75rem, 8vw, 5.25rem); font-weight: 500; letter-spacing: -0.02em; line-height: 1; }
 .hero h1 span { display: block; font-size: clamp(1.25rem, 2.5vw, 1.625rem); font-weight: 400; letter-spacing: 0; margin-top: 1rem; }
-.hero .lead { font-size: clamp(1.125rem, 2vw, 1.3125rem); max-width: 34ch; margin-top: 1.75rem; }
+.hero .lead { font-size: clamp(1.125rem, 2vw, 1.3125rem); max-width: 42ch; margin-top: 1.75rem; }
 .hero .places { margin-top: 0.75rem; }
 .actions { display: flex; flex-wrap: wrap; gap: 0.75rem; margin-top: 2rem; }
 /* Portrait découpé en galet, comme la forme organique de la spec */
@@ -109,6 +109,9 @@ a:hover { text-decoration-thickness: 2px; }
 /* Sections : titre dans la marge de gauche sur grand écran */
 .section { padding-block: var(--section); }
 .section.alt { background: var(--sand); }
+/* Un seul bloc sombre dans la page : le moment fort, en vert profond */
+.section.dark { background: var(--ink); color: var(--bg); }
+.section.dark .points li::before { background: var(--clay); }
 .section .wrap { display: grid; gap: 1.5rem 4rem; }
 @media (min-width: 56rem) {
   .section .wrap { grid-template-columns: minmax(0, 1fr) minmax(0, 2fr); }
@@ -117,40 +120,33 @@ a:hover { text-decoration-thickness: 2px; }
 }
 .body { max-width: 62ch; }
 .body > h3:first-child { margin-top: 0; }
+.body > h3 + * { margin-top: 0.75rem; }
 
-/* Bande matière pleine largeur entre l'accueil et l'approche.
-   Parallaxe en CSS seul (pas de JS, CSP) : l'image glisse plus lentement que la page
-   là où animation-timeline existe, et reste fixe ailleurs. */
-/* overflow: clip et pas hidden : hidden ferait de la bande le conteneur de défilement de view(), et l'image ne bougerait plus */
-.matiere { height: clamp(10rem, 28vw, 22rem); overflow: clip; background: var(--sage); }
-.matiere img { display: block; width: 100%; height: 140%; object-fit: cover; }
-@supports (animation-timeline: view()) {
-  @media (prefers-reduced-motion: no-preference) {
-    .matiere img { animation: matiere-glisse linear both; animation-timeline: view(); }
-  }
-}
-@keyframes matiere-glisse { from { transform: translateY(-28%); } to { transform: translateY(0); } }
 
 /* Approche */
-.points { list-style: none; padding: 0; margin-top: 2rem; display: grid; gap: 1.25rem; }
-.points li { padding-left: 1.75rem; position: relative; font-family: var(--serif); font-size: 1.1875rem; line-height: 1.35; }
+.points { list-style: none; padding: 0; margin-top: 2.5rem; display: grid; gap: 1.5rem; }
+.points li { padding-left: 2.25rem; position: relative; font-family: var(--serif); font-size: clamp(1.375rem, 2.4vw, 1.75rem); line-height: 1.3; }
 .points li::before {
-  content: ""; position: absolute; left: 0; top: 0.35em;
-  width: 0.8rem; height: 0.65rem; background: var(--sage); border-radius: 60% 40% 55% 45%;
+  content: ""; position: absolute; left: 0; top: 0.3em;
+  width: 0.85em; height: 0.7em; background: var(--sage); border-radius: 60% 40% 55% 45%;
 }
 
 /* Listes */
 .list { padding-left: 1.25rem; }
 .list li + li { margin-top: 0.5rem; }
 .list li::marker { color: var(--sage); }
-.motifs { display: grid; gap: 1.25rem; margin-top: 1rem; }
+.motifs { display: grid; gap: 1.5rem 2.5rem; margin-top: 1rem; }
+@media (min-width: 56rem) { .motifs { grid-template-columns: 1fr 1fr; } }
 .motifs dt { font-weight: 600; }
+.motifs dd { margin: 0.25rem 0 0; }
 .affiliations { margin-top: 2.5rem; padding-top: 1.5rem; border-top: 1px solid color-mix(in srgb, var(--ink) 20%, transparent); }
 
 /* Cabinets */
 .cabinets { display: grid; gap: 1.25rem; }
 @media (min-width: 40rem) { .cabinets { grid-template-columns: 1fr 1fr; } }
-.cabinet { background: var(--sand); border-radius: 12px; padding: 1.75rem; }
+/* Galets, comme le portrait : deux formes irrégulières différentes, assez douces pour ne pas rogner le texte */
+.cabinet { background: color-mix(in srgb, var(--sage) 22%, var(--bg)); border-radius: 38% 30% 34% 26% / 30% 36% 28% 34%; padding: 2.5rem 2.75rem; }
+.cabinet + .cabinet { background: color-mix(in srgb, var(--clay) 18%, var(--bg)); border-radius: 28% 36% 30% 38% / 34% 28% 36% 30%; }
 .cabinet h3 { margin: 0 0 0.75rem; font-size: 1.5rem; }
 .cabinet address { font-style: normal; display: flex; gap: 0.5rem; align-items: flex-start; }
 .cabinet address .icon { margin-top: 0.2em; }
