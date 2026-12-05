@@ -111,7 +111,16 @@ a:hover { text-decoration-thickness: 2px; }
   border-radius: 38% 62% 66% 34% / 44% 60% 40% 56%; transform: rotate(12deg); }
 .galet-sable  { left: 58%; top: -12%; width: 56%; height: 36%; background: color-mix(in srgb, var(--sage) 35%, var(--sand));
   border-radius: 72% 28% 58% 42% / 40% 66% 34% 60%; transform: rotate(24deg); }
-@media (max-width: 56rem) { .portrait { width: min(60%, 15rem); justify-self: center; margin-top: 1rem; } }
+/* Mobile : le portrait passe entre le nom et le texte (ordre visuel seulement, le HTML ne change pas) */
+@media (max-width: 56rem) {
+  .hero .wrap { gap: 0; align-items: start; }
+  .hero .wrap > div:first-child { display: contents; }
+  .hero .wrap > div > * { order: 3; }
+  .hero .wrap > div > h1 { order: 1; }
+  .hero { padding-top: 1.5rem; }
+  .hero .wrap > .portrait { order: 2; width: min(48%, 11rem); justify-self: center; margin-top: 2rem; }
+  .hero .lead { margin-top: 2rem; }
+}
 
 /* Sections : titre dans la marge de gauche sur grand écran */
 .section { padding-block: var(--section); }
