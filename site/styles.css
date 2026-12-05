@@ -86,7 +86,9 @@ a:hover { text-decoration-thickness: 2px; }
 @media (max-width: 48rem) {
   .site-header .wrap { column-gap: 1rem; }
   .site-nav { order: 3; width: 100%; }
-  .site-nav ul { flex-wrap: wrap; gap: 0 1.25rem; }
+  /* Une seule rangée qui défile si besoin, comme le demande la spec */
+  .site-nav ul { flex-wrap: nowrap; gap: 1rem; justify-content: space-between; overflow-x: auto; }
+  .site-nav a { white-space: nowrap; font-size: 1rem; }
 }
 
 /* Hero */
@@ -109,7 +111,7 @@ a:hover { text-decoration-thickness: 2px; }
   border-radius: 38% 62% 66% 34% / 44% 60% 40% 56%; transform: rotate(12deg); }
 .galet-sable  { left: 58%; top: -12%; width: 56%; height: 36%; background: color-mix(in srgb, var(--sage) 35%, var(--sand));
   border-radius: 72% 28% 58% 42% / 40% 66% 34% 60%; transform: rotate(24deg); }
-@media (max-width: 56rem) { .portrait { width: min(56%, 13rem); justify-self: start; margin-left: 2.5rem; margin-top: 1.5rem; } }
+@media (max-width: 56rem) { .portrait { width: min(60%, 15rem); justify-self: center; margin-top: 1rem; } }
 
 /* Sections : titre dans la marge de gauche sur grand écran */
 .section { padding-block: var(--section); }
@@ -151,6 +153,7 @@ a:hover { text-decoration-thickness: 2px; }
 @media (min-width: 40rem) { .cabinets { grid-template-columns: 1fr 1fr; } }
 /* Galets, comme le portrait : deux formes irrégulières différentes, assez douces pour ne pas rogner le texte */
 .cabinet { background: color-mix(in srgb, var(--sage) 22%, var(--bg)); border-radius: 38% 30% 34% 26% / 30% 36% 28% 34%; padding: 2.5rem 2.75rem; }
+@media (max-width: 40rem) { .cabinet { padding: 2rem 1.75rem; } }
 .cabinet + .cabinet { background: color-mix(in srgb, var(--clay) 18%, var(--bg)); border-radius: 28% 36% 30% 38% / 34% 28% 36% 30%; }
 .cabinet h3 { margin: 0 0 0.75rem; font-size: 1.5rem; }
 .cabinet address { font-style: normal; display: flex; gap: 0.5rem; align-items: flex-start; }
