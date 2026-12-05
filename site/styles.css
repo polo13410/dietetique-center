@@ -98,13 +98,18 @@ a:hover { text-decoration-thickness: 2px; }
 .hero .lead { font-size: clamp(1.125rem, 2vw, 1.3125rem); max-width: 42ch; margin-top: 1.75rem; }
 .hero .places { margin-top: 0.75rem; }
 .actions { display: flex; flex-wrap: wrap; gap: 0.75rem; margin-top: 2rem; }
-/* Portrait découpé en galet, comme la forme organique de la spec */
-.portrait {
-  width: min(70%, 20rem); height: auto; justify-self: center;
-  border-radius: 52% 48% 46% 54% / 44% 50% 50% 56%;
-  box-shadow: 1.25rem 1.25rem 0 var(--clay);
-}
-@media (max-width: 56rem) { .portrait { width: min(60%, 14rem); justify-self: start; margin-left: 0.5rem; } }
+/* Portrait découpé en galet, posé sur trois galets aux couleurs du site.
+   Positions en % du portrait : l'ensemble garde ses proportions sur mobile. */
+.portrait { position: relative; isolation: isolate; width: min(62%, 18rem); justify-self: center; }
+.portrait img { display: block; width: 100%; height: auto; border-radius: 52% 48% 46% 54% / 44% 50% 50% 56%; }
+.galet { position: absolute; z-index: -1; }
+.galet-sauge  { left: -20%; top: 2%; width: 100%; height: 92%; background: var(--sage);
+  border-radius: 68% 32% 40% 60% / 58% 36% 64% 42%; transform: rotate(-16deg); }
+.galet-argile { left: 24%; top: 18%; width: 94%; height: 86%; background: var(--clay);
+  border-radius: 38% 62% 66% 34% / 44% 60% 40% 56%; transform: rotate(12deg); }
+.galet-sable  { left: 58%; top: -12%; width: 56%; height: 36%; background: color-mix(in srgb, var(--sage) 35%, var(--sand));
+  border-radius: 72% 28% 58% 42% / 40% 66% 34% 60%; transform: rotate(24deg); }
+@media (max-width: 56rem) { .portrait { width: min(56%, 13rem); justify-self: start; margin-left: 2.5rem; margin-top: 1.5rem; } }
 
 /* Sections : titre dans la marge de gauche sur grand écran */
 .section { padding-block: var(--section); }
