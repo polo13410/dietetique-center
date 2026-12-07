@@ -46,6 +46,10 @@ for (const [old, anchor] of [['Qui-suis-je', 'parcours'], ['Consultations', 'con
   if (!idx.includes(`id="${anchor}"`)) fail(`index.html : ancre #${anchor} absente`);
 }
 
+// Référencement : robots.txt pointe vers le sitemap, qui liste la page d'accueil
+if (!read('robots.txt').includes('Sitemap: https://www.dietetiquecenter.fr/sitemap.xml')) fail('robots.txt : ligne Sitemap absente');
+if (!read('sitemap.xml').includes('<loc>https://www.dietetiquecenter.fr/</loc>')) fail("sitemap.xml : page d'accueil absente");
+
 // Contraste WCAG AA
 const v = (n) => css.match(new RegExp(`--${n}:\\s*(#[0-9a-fA-F]{6})`))?.[1];
 const lum = (h) => [1, 3, 5].map((i) => parseInt(h.slice(i, i + 2), 16) / 255)
