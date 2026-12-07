@@ -46,6 +46,9 @@ for (const [old, anchor] of [['Qui-suis-je', 'parcours'], ['Consultations', 'con
   if (!idx.includes(`id="${anchor}"`)) fail(`index.html : ancre #${anchor} absente`);
 }
 
+for (const [old, anchor] of [['qui-suis-je.html', 'parcours'], ['le-cabinet.html', 'cabinets'], ['consultation-dietetique.html', 'consultations']])
+  if (!has(`/${old}`, `/#${anchor}`)) fail(`_redirects : /${old} -> /#${anchor} absent`);
+
 // Référencement : robots.txt pointe vers le sitemap, qui liste la page d'accueil
 if (!read('robots.txt').includes('Sitemap: https://www.dietetiquecenter.fr/sitemap.xml')) fail('robots.txt : ligne Sitemap absente');
 if (!read('sitemap.xml').includes('<loc>https://www.dietetiquecenter.fr/</loc>')) fail("sitemap.xml : page d'accueil absente");

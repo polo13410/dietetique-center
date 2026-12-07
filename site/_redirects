@@ -5,3 +5,12 @@
 /Consultations/* /#consultations   301
 /Contacts        /#contact         301
 /Contacts/*      /#contact         301
+# Pages HTML de l'ancien site relevées dans Search Console (2026-12-07).
+/qui-suis-je.html             /#parcours        301
+/le-cabinet.html              /#cabinets        301
+/consultation-dietetique.html /#consultations   301
+# Contenus de l'ancien site supprimés : 410 (« n'existe plus ») pour que Google les retire plus vite qu'avec un 404.
+/recettes-emince-de-fenouil-a-lorange.html /404.html 410
+/atelier-cuisine.html                       /404.html 410
+/petit-dejeuner.html                        /404.html 410
+/deja-parus.html                            /404.html 410
