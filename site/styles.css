@@ -37,6 +37,11 @@ body {
 
 h1, h2, h3 { font-family: var(--serif); font-weight: 500; line-height: 1.15; margin: 0; }
 h2 { font-size: clamp(2rem, 4vw, 2.75rem); }
+/* Coup de pinceau sous les titres de section, en masque pour suivre la couleur */
+.section h2::after {
+  content: ""; display: block; width: 4.5rem; height: 0.75rem; margin-top: 0.75rem; background: var(--clay);
+  -webkit-mask: url("/img/trait.svg") no-repeat left center / contain; mask: url("/img/trait.svg") no-repeat left center / contain;
+}
 h3 { font-size: 1.25rem; font-weight: 600; margin-top: 2.5rem; }
 p, ul, dl { margin: 0; }
 p + p, p + ul, ul + p { margin-top: 1rem; }
@@ -127,7 +132,6 @@ a:hover { text-decoration-thickness: 2px; }
 .section.alt { background: var(--sand); }
 /* Un seul bloc sombre dans la page : le moment fort, en vert profond */
 .section.dark { background: var(--ink); color: var(--bg); }
-.section.dark .points li::before { background: var(--clay); }
 .section .wrap { display: grid; gap: 1.5rem 4rem; }
 @media (min-width: 56rem) {
   .section .wrap { grid-template-columns: minmax(0, 1fr) minmax(0, 2fr); }
@@ -139,23 +143,55 @@ a:hover { text-decoration-thickness: 2px; }
 .body > h3 + * { margin-top: 0.75rem; }
 
 
-/* Approche */
-.points { list-style: none; padding: 0; margin-top: 2.5rem; display: grid; gap: 1.5rem; }
-.points li { padding-left: 2.25rem; position: relative; font-family: var(--serif); font-size: clamp(1.375rem, 2.4vw, 1.75rem); line-height: 1.3; }
-.points li::before {
-  content: ""; position: absolute; left: 0; top: 0.3em;
-  width: 0.85em; height: 0.7em; background: var(--sage); border-radius: 60% 40% 55% 45%;
+/* Pastille : une icône posée dans un petit galet, le motif du site */
+.pastille {
+  display: inline-grid; place-items: center; flex: none; width: 2.75rem; height: 2.5rem; color: var(--ink);
+  background: color-mix(in srgb, var(--sage) 30%, var(--bg));
+  border-radius: 58% 42% 52% 48% / 50% 56% 44% 50%;
 }
+.pastille.argile { background: color-mix(in srgb, var(--clay) 28%, var(--bg)); border-radius: 44% 56% 46% 54% / 56% 44% 56% 44%; }
+.pastille.pierre { background: color-mix(in srgb, var(--ink) 12%, var(--bg)); border-radius: 52% 48% 60% 40% / 46% 54% 46% 54%; }
+
+/* Approche : corps, vécu, assiette */
+.cercles { display: block; width: 100%; max-width: 24rem; height: auto; margin: 2.5rem 0 0; }
+.cercles circle { stroke: var(--bg); stroke-opacity: 0.5; stroke-width: 1.5; }
+.cercles .c-corps { fill: var(--sage); fill-opacity: 0.55; }
+.cercles .c-vecu { fill: var(--clay); fill-opacity: 0.5; }
+.cercles .c-assiette { fill: var(--bg); fill-opacity: 0.16; }
+.cercles text { fill: var(--bg); font-family: var(--serif); font-size: 19px; text-anchor: middle; }
+.cercles .vous { font-size: 15px; }
+.cercles .icon { width: 24px; height: 24px; stroke: var(--bg); stroke-width: 1.5; }
+.points { list-style: none; padding: 0; margin-top: 2.5rem; display: grid; gap: 1.25rem; }
+.points li { display: flex; align-items: center; gap: 1rem; font-family: var(--serif); font-size: clamp(1.375rem, 2.4vw, 1.75rem); line-height: 1.3; }
+.points .pastille { width: 3.25rem; height: 3rem; }
 
 /* Listes */
 .list { padding-left: 1.25rem; }
 .list li + li { margin-top: 0.5rem; }
 .list li::marker { color: var(--sage); }
-.motifs { display: grid; gap: 1.5rem 2.5rem; margin-top: 1rem; }
-@media (min-width: 56rem) { .motifs { grid-template-columns: 1fr 1fr; } }
-.motifs dt { font-weight: 600; }
+
+/* Parcours : frise des formations */
+.frise { list-style: none; padding: 0; position: relative; display: grid; gap: 1rem; }
+.frise::before { content: ""; position: absolute; left: 1.375rem; top: 1.25rem; bottom: 1.25rem; border-left: 1px dashed color-mix(in srgb, var(--ink) 30%, transparent); }
+.frise li { position: relative; display: flex; align-items: center; gap: 1rem; }
+.affiliations { margin-top: 2.5rem; display: grid; gap: 0.75rem; grid-template-columns: repeat(auto-fit, minmax(11rem, 1fr)); }
+.affiliations p { margin: 0; background: var(--sand); border-radius: 16px; padding: 1rem 1.25rem; font-size: 0.9375rem; }
+
+/* Consultations */
+.pourqui { list-style: none; padding: 0; display: grid; gap: 0.75rem; grid-template-columns: repeat(auto-fit, minmax(11rem, 1fr)); }
+.pourqui li { display: flex; flex-direction: column; align-items: flex-start; gap: 0.75rem; background: var(--bg); border-radius: 16px; padding: 1.25rem; line-height: 1.35; }
+.motifs { display: grid; gap: 0.75rem; margin-top: 1rem; }
+@media (min-width: 40rem) {
+  .motifs { grid-template-columns: 1fr 1fr; }
+  .motifs > div:last-child:nth-child(odd) { grid-column: 1 / -1; }
+}
+.motifs > div { background: var(--bg); border-radius: 16px; padding: 1.25rem; }
+.motifs dt { font-weight: 600; display: flex; flex-direction: column; align-items: flex-start; gap: 0.75rem; line-height: 1.3; }
 .motifs dd { margin: 0.25rem 0 0; }
-.affiliations { margin-top: 2.5rem; padding-top: 1.5rem; border-top: 1px solid color-mix(in srgb, var(--ink) 20%, transparent); }
+.encart { margin-top: 3rem; background: var(--bg); padding: 2rem; border-radius: 3rem 2rem 3.5rem 2.25rem / 2.5rem 3rem 2.25rem 3rem; }
+.encart h3 { margin-top: 0; }
+.encart h3 + p { margin-top: 0.75rem; }
+.encart .btn { margin-top: 1.5rem; }
 
 /* Cabinets */
 .cabinets { display: grid; gap: 1.25rem; }
@@ -165,6 +201,10 @@ a:hover { text-decoration-thickness: 2px; }
 @media (max-width: 40rem) { .cabinet { padding: 2rem 1.75rem; } }
 .cabinet + .cabinet { background: color-mix(in srgb, var(--clay) 18%, var(--bg)); border-radius: 3rem 5rem 3rem 4.5rem / 4.5rem 3rem 4rem 3.5rem; }
 .cabinet h3 { margin: 0 0 0.75rem; font-size: 1.5rem; }
+/* Vignette au trait en attendant la photo du cabinet */
+.vignette { display: block; width: 100%; max-width: 14rem; height: auto; margin-bottom: 1.25rem; fill: none; stroke: var(--ink); stroke-width: 1.5; stroke-linecap: round; stroke-linejoin: round; }
+.vignette .soleil { fill: var(--clay); stroke: none; }
+.vignette .eau { stroke: var(--sage); }
 .cabinet address { font-style: normal; display: flex; gap: 0.5rem; align-items: flex-start; }
 .cabinet address .icon { margin-top: 0.2em; }
 .cabinet address + p { margin-top: 0.5rem; }
