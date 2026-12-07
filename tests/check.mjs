@@ -52,7 +52,7 @@ const lum = (h) => [1, 3, 5].map((i) => parseInt(h.slice(i, i + 2), 16) / 255)
   .map((x) => (x <= 0.03928 ? x / 12.92 : ((x + 0.055) / 1.055) ** 2.4))
   .reduce((s, x, i) => s + x * [0.2126, 0.7152, 0.0722][i], 0);
 const ratio = (a, b) => { const [x, y] = [lum(a), lum(b)].sort((p, q) => q - p); return (x + 0.05) / (y + 0.05); };
-for (const [fg, bg] of [['ink', 'bg'], ['ink', 'sand'], ['accent', 'bg'], ['accent', 'sand']]) {
+for (const [fg, bg] of [['ink', 'bg'], ['ink', 'sand'], ['accent', 'bg'], ['accent', 'sand'], ['bg', 'moss']]) {
   if (!v(fg) || !v(bg)) { fail(`styles.css : --${fg} ou --${bg} absente`); continue; }
   if (ratio(v(fg), v(bg)) < 4.5) fail(`contraste --${fg}/--${bg} = ${ratio(v(fg), v(bg)).toFixed(2)} < 4.5`);
 }
