@@ -196,10 +196,19 @@ a:hover { text-decoration-thickness: 2px; }
 .affiliations p, .pourqui li, .motifs > div { border-radius: 2.25rem 1.25rem 2rem 1.5rem / 1.5rem 2rem 1.25rem 2.25rem; }
 .affiliations p:nth-child(3n+2), .pourqui li:nth-child(3n+2), .motifs > div:nth-child(3n+2) { border-radius: 1.25rem 2.5rem 1.5rem 2.25rem / 2.25rem 1.5rem 2.25rem 1.25rem; }
 .affiliations p:nth-child(3n), .pourqui li:nth-child(3n), .motifs > div:nth-child(3n) { border-radius: 2rem 1.75rem 2.5rem 1.25rem / 1.25rem 2.25rem 1.5rem 2rem; }
-.encart { margin-top: 3rem; background: var(--bg); padding: 2rem; border-radius: 3rem 2rem 3.5rem 2.25rem / 2.5rem 3rem 2.25rem 3rem; }
-.encart h3 { margin-top: 0; }
-.encart h3 + p { margin-top: 0.75rem; }
-.encart .btn { margin-top: 1.5rem; }
+
+/* Tarifs : deux galets, le prix en grand */
+.tarifs { display: grid; gap: 1.25rem; margin-bottom: 2rem; }
+@media (min-width: 40rem) { .tarifs { grid-template-columns: 1fr 1fr; } }
+.tarifs article { background: var(--sand); padding: 2rem 1.75rem; border-radius: 3rem 2rem 3.5rem 2.25rem / 2.5rem 3rem 2.25rem 3rem; }
+.tarifs article + article { border-radius: 2rem 3.5rem 2.25rem 3rem / 3rem 2.25rem 3rem 2.5rem; }
+.tarifs h3 { margin: 0; }
+.tarifs .prix { margin-top: 0.5rem; font-family: var(--serif); font-size: 2.5rem; line-height: 1.1; color: var(--accent); }
+.tarifs .prix span { display: block; margin-top: 0.25rem; font-family: var(--sans); font-size: 1rem; color: var(--ink); }
+.tarifs .prix + p { margin-top: 1rem; }
+.mutuelle { display: flex; gap: 0.75rem; align-items: flex-start; font-size: 0.9375rem; }
+.mutuelle .icon { margin-top: 0.15em; color: var(--sage); }
+#tarifs .btn { margin-top: 2rem; }
 
 /* Cabinets */
 .cabinets { display: grid; gap: 1.25rem; }
