@@ -41,9 +41,12 @@
       </ul>
       <p>Un événement contient la date, l'heure, votre nom, le nom du patient, l'adresse du cabinet et son téléphone. Si vous le choisissez, le patient est invité par son e-mail et reçoit l'invitation de Google. Aucune information médicale n'est envoyée à Google.</p>
       <h2>Partage</h2>
+      <p>Les données Google ne sont transmises qu'à Google Cloud, qui héberge l'application, et, pour l'invitation, au patient que vous choisissez d'inviter. Aucun autre destinataire.</p>
       <p>Les données Google ne sont ni vendues, ni partagées, ni utilisées pour de la publicité ou pour entraîner des modèles d'intelligence artificielle. L'utilisation des données reçues des API Google respecte la <a href="https://developers.google.com/terms/api-services-user-data-policy">politique relative aux données utilisateur des services API Google</a>, y compris les exigences d'utilisation limitée.</p>
       <h2>Stockage et sécurité</h2>
-      <p>L'application est hébergée sur Google Cloud, à Paris. L'accès à votre agenda est conservé chiffré.</p>
+      <p>L'application est hébergée sur Google Cloud, à Paris. Toutes les connexions sont chiffrées (HTTPS). Les données sensibles sont chiffrées en base avec une clé gérée par Google Cloud KMS, et le jeton d'accès à votre agenda est chiffré à part. Seules les personnes du cabinet ont un compte ; la connexion demande Google et un code de double authentification. Chacune ne voit que ce que son rôle permet, et les accès sont enregistrés dans un journal.</p>
+      <h2>Conservation</h2>
+      <p>Le jeton d'accès à votre agenda est gardé tant que votre agenda est connecté. Quand vous le déconnectez, il est révoqué chez Google puis effacé ; il est aussi effacé avec votre compte. Votre e-mail et votre identifiant Google sont gardés tant que votre compte existe. Les événements créés restent dans votre agenda, dont vous êtes propriétaire : vous pouvez les supprimer dans Google Agenda. Quand un patient est supprimé définitivement de l'application, les événements de ses rendez-vous sont supprimés de votre agenda.</p>
       <h2>Retirer l'accès, effacer vos données</h2>
       <p>Vous pouvez déconnecter Google Agenda à tout moment dans les Paramètres de l'application, ou depuis <a href="https://myaccount.google.com/permissions">votre compte Google</a>. Pour accéder à vos données, les corriger ou les faire effacer, écrivez à <a href="mailto:peravalerie@gmail.com">peravalerie@gmail.com</a>. Vous pouvez aussi adresser une réclamation à la <a href="https://www.cnil.fr">CNIL</a>.</p>
       <p>Voir aussi les <a href="/app-conditions.html">conditions d'utilisation</a>.</p>
